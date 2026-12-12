@@ -77,6 +77,7 @@ footer{padding:25px;color:#cbd8ef}
 
 <footer>© LE VOYAGE AVANT NOËL — Mohamed • Saliou • Nolan</footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.getElementById("avis").addEventListener("submit",function(e){
 e.preventDefault();
@@ -86,6 +87,66 @@ document.getElementById("vote").addEventListener("submit",function(e){
 e.preventDefault();
 alert("Merci pour ton vote ! Le système d'enregistrement sera bientôt activé.");
 });
+ 
+<script>
+const SUPABASE_URL = "https://fgvfzuemxqcggewudtsi.supabase.co";
+const SUPABASE_KEY = "COLLE_TA_PUBLISHABLE_KEY_ICI";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+document.getElementById("avis").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("Merci pour ton avis !");
+});
+
+const voteForm = document.getElementById("vote");
+const voteSection = voteForm.closest("section");
+const results = document.createElement("div");
+results.innerHTML = "<h3>Résultats des votes 🏆</h3>";
+voteSection.appendChild(results);
+
+async function afficherVotes() {
+  const { data, error } = await db.from("votes").select("acteur");
+
+  if (error) {
+    results.innerHTML = "<h3>Résultats des votes</h3><p>Chargement impossible.</p>";
+    return;
+  }
+
+  const scores = { Mohamed: 0, Saliou: 0, Nolan: 0 };
+  data.forEach(vote => {
+    if (scores[vote.acteur] !== undefined) scores[vote.acteur]++;
+  });
+
+  results.innerHTML =
+    "<h3>Résultats des votes 🏆</h3>" +
+    Object.entries(scores).map(([nom, score]) =>
+      `<p><strong>${nom}</strong> : ${score} vote(s)</p>`
+    ).join("");
+}
+
+voteForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const choix = document.querySelector('input[name="acteur"]:checked');
+  if (!choix) return;
+
+  const { error } = await db.from("votes").insert({ acteur: choix.value });
+
+  if (error) {
+    alert("Une erreur est survenue. Réessaie.");
+    return;
+  }
+
+  alert("Merci pour ton vote !");
+  voteForm.reset();
+  afficherVotes();
+});
+
+afficherVotes();
+setInterval(afficherVotes, 3000);
+</script>
+ 
 </script>
 </body>
 </html>
