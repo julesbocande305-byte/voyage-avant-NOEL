@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Voyage avant Noël</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#07152f;color:white;text-align:center}
+header{padding:35px 15px;background:linear-gradient(135deg,#102d60,#07152f)}
+h1{font-size:clamp(32px,7vw,55px);color:#ffd45c;margin:12px}
+h2{color:#ffd45c}
+p{line-height:1.6}
+section{max-width:750px;margin:25px auto;padding:25px 18px;background:#10264b;border:1px solid #d6a83c;border-radius:18px}
+.actor{display:inline-block;margin:8px;padding:12px 18px;background:#183c70;border-radius:12px}
+button{background:#e8ad28;color:#102040;font-weight:bold;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;margin:8px}
+input,textarea{padding:12px;border-radius:8px;border:0;width:100%;margin:8px 0}
+label{display:block;margin:12px}
+footer{padding:25px;color:#cbd8ef}
+</style>
+</head>
+<body>
+<header>
+<p>🎄 LE SPECTACLE DE NOËL 🎄</p>
+<h1>LE VOYAGE AVANT NOËL</h1>
+<p>Une aventure drôle et émouvante !</p>
+<p>Présenté par Mohamed, Saliou et Nolan</p>
+</header>
+
+<section>
+<h2>🎭 Les acteurs</h2>
+<div class="actor">⭐ Mohamed</div>
+<div class="actor">⭐ Saliou</div>
+<div class="actor">⭐ Nolan</div>
+</section>
+
+<section>
+<h2>📅 Le programme</h2>
+<p>17h30 — Accueil et présentation</p>
+<p>17h45 — Démonstration sur scène</p>
+<p>18h15 — Début du spectacle</p>
+<p>19h45 — Coin des dons (facultatifs)</p>
+<p>20h00 — Fin et remerciements</p>
+</section>
+
+<section>
+<h2>⭐ Donne ton avis</h2>
+<p>Qu'as-tu pensé du spectacle ?</p>
+<form id="avis">
+<label>Ta note sur 5</label>
+<select id="note">
+<option>5 étoiles</option><option>4 étoiles</option>
+<option>3 étoiles</option><option>2 étoiles</option>
+<option>1 étoile</option>
+</select>
+<textarea id="commentaire" placeholder="Écris ton commentaire..." required></textarea>
+<button type="submit">Envoyer mon avis</button>
+</form>
+</section>
+
+<section>
+<h2>🏆 Vote pour le meilleur acteur</h2>
+<p>Qui mérite le trophée ?</p>
+<form id="vote">
+<label><input type="radio" name="acteur" value="Mohamed" required> Mohamed</label>
+<label><input type="radio" name="acteur" value="Saliou"> Saliou</label>
+<label><input type="radio" name="acteur" value="Nolan"> Nolan</label>
+<button type="submit">Voter</button>
+</form>
+</section>
+
+<section>
+<h2>❤️ Merci !</h2>
+<p>Merci d'avoir participé à cette belle aventure avec nous !</p>
+</section>
+
+<footer>© LE VOYAGE AVANT NOËL — Mohamed • Saliou • Nolan</footer>
+
+<script>
+document.getElementById("avis").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Merci pour ton avis ! Le système d'enregistrement sera bientôt activé.");
+});
+document.getElementById("vote").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Merci pour ton vote ! Le système d'enregistrement sera bientôt activé.");
+});
+</script>
+</body>
+</html>
